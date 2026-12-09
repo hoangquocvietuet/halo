@@ -43,7 +43,7 @@ hf download hoangquocvietuet/viet-unwrap-vi eval-pool.jsonl --repo-type dataset 
 
 One GPU; drop `ADAPTER` for the base model. Training:
 `whitehalo launch sft competition/viet_unwrap/recipe/sailor2-8b-unwrap.yaml -n 1 -- --report_to=none`.
-Runtime: about 16 minutes on one H100 (938 s measured), plus model download.
+Runtime: about 23 minutes on one H100 (1,367 s measured from a fresh clone, cached weights; an earlier run took 938 s), plus model download.
 
 ## What it builds on
 
