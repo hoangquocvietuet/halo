@@ -23,23 +23,23 @@ schema: 1
 #   optimization    opt-<model>   make Halo train that model faster or with less memory
 #   post-training   ft-<model>    post-train that model with Halo so it gets better at something useful
 # The models: gpt-oss, gemma, mistral, inkling, nemotron, hf, meta.
-track: ""
+track: "ft-hf"
 
 # Best-use tracks this project also enters, one per partner platform you used:
 #   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
 # They aren't separate projects. Each is judged on its own.
-partner_tracks: []
+partner_tracks: [modal, openrouter]
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
+title: "QLoRA on Sailor2-8B rewrites machine-sounding Vietnamese into the writer's own voice with minimal edits"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
+description: "An open-ended Vietnamese rewrite task: the model reads a draft that sounds machine-written (an LLM answer, or human text with one LLM-injected tell) and rewrites it into the writer's own Vietnamese, keeping every fact, number and name, changing only what sounds machine-made, and returning the text unchanged when it already reads naturally. The 14,242 train rows (1,497 dev) are built rather than scraped: 6,684 reuse pairs where an LLM paraphrase of real human text is paired back to the human original, 2,463 social pairs where a synthetic LLM-voice rewrite of a human post or comment is paired back to the human text (397 posts, 2,066 comments), 1,079 t1 pairs drafted from English fact notes, 443 t2 pairs where one scanner-verified tell was injected and a verifier confirmed that no fact changed, and 3,573 keep rows that train the no-op (1,231 of them social). Splits are hashed on author or domain, and 6 rows within character 8-gram Jaccard 0.5 of the eval pool were dropped at packaging, so no eval item is trained on. Training is QLoRA in Halo on one H100 80GB: 4-bit NF4 base, LoRA r=64 on every linear projection, max_length 2048 with packing, loss on the rewrite only, 3 epochs, seed 1, 486 steps. Why it is better: a general chat model either over-edits Vietnamese drafts or leaves the machine tells in; this adapter is trained on the exact instruction the eval uses, with minimal-edit and no-op behaviour stated in the prompt and shown in the targets, and it is scored by a deterministic harness (fidelity, tell removal, chrF gain over the draft) instead of LLM taste. That harness puts it at pass_rate 0.2778 against 0.0033 for the base model."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
 # and the submitted commit is your submission.
-base_commit: ""
+base_commit: "e4048dd7cbbfbc71dacf58281fa0f9063675af9f"
 
 # ------------------------------------------------------------------------------------------------------------
 # 2. How we run it                                                                              (every track)
@@ -54,11 +54,11 @@ base_commit: ""
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
-  config: ""        # path of the configuration it uses, if any
+  command: "hf download hoangquocvietuet/viet-unwrap-vi eval-pool.jsonl --repo-type dataset --local-dir competition/viet_unwrap/.eval && POOL=.eval/eval-pool.jsonl ADAPTER=hoangquocvietuet/sailor2-8b-viet-unwrap bash competition/viet_unwrap/eval/run_eval.sh"       # ONE command that reproduces your result
+  config: "competition/viet_unwrap/recipe/sailor2-8b-unwrap.yaml"        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  hardware: "H100"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+  minutes: 16     # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -68,18 +68,22 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
+  metric: "pass_rate (fidelity AND tell removal AND chrF gain)"        # what you measured, for example "tokens per second per GPU" or "task success"
+  unit: "fraction of eval items"
+  baseline: 0.0033    # headline number WITHOUT your change (base commit, or the base model)
+  value: 0.2778       # the same WITH it
+  repeats: 3     # how many times you measured each side. At least 3.
+  seed: 1
+  conditions: "One H100 80GB, bf16, greedy decoding (no sampling), batch 8, max_new_tokens 400, N=300 items per seed drawn from the held-out 797-item pool (190 of the 797 are clean), seeds 0 1 2, pass_rate reported as the mean over the three seeds: v3b 0.2778 ± 0.0140, base model 0.0033 ± 0.0000 (std over seeds). The baseline is untuned sail/Sailor2-8B-Chat scored with the same instruction, the same items and the same decoding; no API keys and no LLM judge are involved."    # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  points:        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+    - {label: "fidelity (numbers and names survive)", baseline: 0.182, value: 0.929}
+    - {label: "tell_removal", baseline: 0.797, value: 0.742}
+    - {label: "chrf_gain (chrF2 over the draft)", baseline: -0.292, value: -0.084}
+    - {label: "clean_ok (clean items left within 5% edit)", baseline: 0.0, value: 0.667}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -102,15 +106,31 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "hoangquocvietuet/sailor2-8b-viet-unwrap"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
-  generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
+  recipe: "competition/viet_unwrap/recipe/sailor2-8b-unwrap.yaml"            # path of the Halo config you trained with
+  command: "whitehalo launch sft competition/viet_unwrap/recipe/sailor2-8b-unwrap.yaml -n 1 -- --report_to=none"           # the training command you ran. Its seed goes in result.seed.
+  dataset: "hoangquocvietuet/viet-unwrap-vi"           # where your FULL training dataset is, on HuggingFace
+  dataset_code: "competition/viet_unwrap/"      # path of the code that generated it
+  generated_with:       # models that generated the data, each as "<service>: <model>"
+    - "openrouter.ai: deepseek/deepseek-v4.1-flash"                 # t1 fact notes and drafts, t2 tell injection; also a reuse-corpus teacher
+    - "openrouter.ai: openai/gpt-oss-120b"                          # reuse-corpus paraphrase
+    - "openrouter.ai: z-ai/glm-5.3-flash"                           # reuse-corpus paraphrase
+    - "openrouter.ai: google/gemma-4-31b-it"                        # reuse-corpus paraphrase
+    - "openrouter.ai: qwen/qwen3.7-flash"                           # reuse-corpus paraphrase
+    - "openrouter.ai: deepseek/deepseek-v4-pro"                     # reuse-corpus paraphrase
+    - "openrouter.ai: z-ai/glm-5.1"                                 # reuse-corpus paraphrase
+    - "openrouter.ai: qwen/qwen3.5-9b"                              # reuse-corpus paraphrase
+    - "openrouter.ai: meta-llama/llama-3.3-70b-instruct"            # reuse-corpus paraphrase
+    - "openrouter.ai: google/gemma-3-4b-it"                         # reuse-corpus paraphrase
+    - "openrouter.ai: minimax/minimax-m3"                           # reuse-corpus paraphrase
+    - "openrouter.ai: mistralai/mistral-nemo"                       # reuse-corpus paraphrase
+    - "openrouter.ai: qwen/qwen3.7-max"                             # reuse-corpus paraphrase
+    - "openrouter.ai: moonshotai/kimi-k2.6"                         # reuse-corpus paraphrase
+    - "openrouter.ai: mistralai/mistral-small-3.2-24b-instruct"     # reuse-corpus paraphrase
+    - "openrouter.ai: google/gemini-3.6-flash"                      # social-voice drafts (213 train rows)
+  eval_command: "hf download hoangquocvietuet/viet-unwrap-vi eval-pool.jsonl --repo-type dataset --local-dir competition/viet_unwrap/.eval && POOL=.eval/eval-pool.jsonl ADAPTER=hoangquocvietuet/sailor2-8b-viet-unwrap bash competition/viet_unwrap/eval/run_eval.sh"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
+  eval_data: "hoangquocvietuet/viet-unwrap-vi (eval-pool.jsonl, 797 rows, md5 873733081591475d77b8e63c41fc68da)"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
@@ -120,8 +140,8 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: ""          # which partner platforms you used, and for what
-  url: ""           # where to look at what you built, for example a demo
+  used: "Modal: Halo QLoRA training on one H100 80GB, vLLM generation, evaluation, open-weight judges and detector runs, about USD 201 to 2026-12-08 (billing API).\nOpenRouter: teacher calls for data generation (paraphrases, teacher drafts, fact verification, holdout texts), USD 9.08 from the request log (a lower bound)."          # which partner platforms you used, and for what
+  url: "https://huggingface.co/spaces/hoangquocvietuet/viet-unwrap-writeup"           # where to look at what you built, for example a demo
   video: ""
 
 # ------------------------------------------------------------------------------------------------------------
@@ -148,18 +168,29 @@ final_review: false
 #   3. Upload the archive to a Hugging Face repository, public by your final submission, and list its
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
-trajectories: []
-builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
+trajectories: ["https://huggingface.co/datasets/hoangquocvietuet/viet-unwrap-trajectories"]
+builds_on:       # anyone else's published work you reused. You only get credit for what you add on top.
+  - "sail/Sailor2-8B-Chat (Sea AI Lab) - base model"
+  - "whitecircle/halo - training, evaluation and data packaging code"
+  - "binhvq_news21_raw (Hugging Face) - Vietnamese news text"
+  - "vi.wikisource.org - public-domain texts"
+  - "ReliableAI/ReINTEL (VLSP 2020) - social news and comments, research-only"
+  - "huyleit/vietnamese-social-emotion and huyleit/vietnamese-social-moderation (MIT)"
+  - "anotherpolarbear/vietnamese-sentiment-analysis (MIT)"
+  - "p-storm/ptit-facebook-comments-spamham (CC-BY-NC-4.0)"
+  - "minhtoan/vietnamese-comment-sentiment"
+  - "dungtran183/NICS20 and tarudesu/ViCTSD (GitHub)"
+  - "public Reddit posts and comments via the Arctic Shift archive; otofun.net.vn forum threads"
+writeup: "https://huggingface.co/spaces/hoangquocvietuet/viet-unwrap-writeup"         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
+artifacts: ["competition/viet_unwrap/results/v3b-main/report.json", "competition/viet_unwrap/results/base-main/report.json", "competition/viet_unwrap/results/v3b-train/train-run-v3b.txt"]       # paths with logs, traces or profiles
+agents: [{name: "Claude Code", model: "claude-sonnet-5-5"}, {name: "omp", model: "deepseek-v4.1-flash"}, {name: "omp", model: "claude-opus-5-5"}]          # coding agents used: - {name: "Claude Code", model: "..."}
+notes: "The base model is sail/Sailor2-8B-Chat, and the adapter follows its licence (Apache-2.0). Recipes, data build, eval and the later research live under competition/viet_unwrap/, and every command here runs from the fork root. run.command and finetune.eval_command are the same scoring run: drop ADAPTER to score the base model on the same items. Both numbers were measured with the packaged default of N=300 items per seed over the 797-row eval pool (md5 873733081591475d77b8e63c41fc68da). run.minutes is the measured 938 s Modal function wall time on one H100 for the packaged command (900 generations); a clean image adds the download of sail/Sailor2-8B-Chat (~16 GB) and the adapter. The dataset publishes every source row as built: rows tagged copyrighted-experiment (public web, news and book text) are included only to reproduce this entry and are not relicensed, with removal on request through the dataset repository Discussions. Spend to 2026-12-08: Modal about USD 201 (billing API), OpenRouter USD 9.08 from the request log (a lower bound)."           # free form: anything else the judges should know
+limitations: "The score is automatic - numbers and names surviving, scanner tells removed, chrF2 gain - plus blind A/B audits on samples, so it judges a writer's voice by proxy, not as a human editor would. The metric and the blind judges disagree: two later research models (v3e, v3g) win 80-82% of decided pairs with judges on unseen generator models (Sailor2-20B, phi-4), and score lower here (0.2456 and 0.2344 against 0.2778), so pass_rate rewards repair toward one human reference rather than naturalness in general; v3b stays the judged entry because the ship rule was fixed before those runs. A clean, once-used holdout repeated the split (v5 beat v3b 90-20) with more judged fact drift (major-fact rate 10.0% against 7.3%). The tell scanner is a regex catalogue with roughly half the recall of a careful reader on real machine text, so tell_removal under-counts what a reader hears, and the synthetic rows only cover tells it knows. T2 rows inject one tell into otherwise human text, so they are cleaner than real LLM prose. 7,462 train rows are copyrighted-experiment text from public web, news and book sources, used for this experiment only and not relicensed. Audits cover a few hundred pairs, judge sheets of 40 to 110 items only resolve splits of 60-66% or wider, and the eval is three seeds of a seeded 300-item draw from one 797-item pool, so the intervals are wide. The adapter is Vietnamese-only: it does not repair wrong facts, long-range register drift, or code, tables and markup, and it targets a general natural voice rather than one person's style. Later companion adapters (mode A natural rewrite, mode B outline to full text) are not released."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
-extra: {}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}
+extra: {model: "sail/Sailor2-8B-Chat"}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}

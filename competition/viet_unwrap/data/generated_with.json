@@ -1,0 +1,17 @@
+[
+  {
+    "service": "openrouter.ai",
+    "model": "deepseek/deepseek-v4.1-flash",
+    "role": "t1-notes"
+  },
+  {
+    "service": "openrouter.ai",
+    "model": "deepseek/deepseek-v4.1-flash",
+    "role": "t1-draft"
+  },
+  {
+    "service": "openrouter.ai",
+    "model": "deepseek/deepseek-v4.1-flash",
+    "role": "t2-inject"
+  }
+]

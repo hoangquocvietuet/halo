@@ -1,0 +1,507 @@
+{
+  "metric": "pass_rate",
+  "value": 0.0033333333333333335,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "per_seed": [
+    {
+      "n": 300,
+      "pass_rate": 0.0033333333333333335,
+      "fidelity": 0.18666666666666668,
+      "tell_removal": 0.7753623188405797,
+      "chrf_gain": -0.29959834121001705,
+      "clean_ok": 0.0,
+      "items": 300,
+      "missing_outputs": 0,
+      "n_clean": 60,
+      "n_tell": 138,
+      "empty_rate": 0.0,
+      "length_ratio": {
+        "mean": 2.625975362634915,
+        "std": 3.6927286261493744,
+        "min": 0.711963589076723,
+        "max": 47.0
+      },
+      "by_register": {
+        "bao": {
+          "n": 63,
+          "pass_rate": 0.0,
+          "fidelity": 0.07936507936507936,
+          "tell_removal": 0.9090909090909091,
+          "chrf_gain": -0.2678957500392336,
+          "clean_ok": 0.0
+        },
+        "blog": {
+          "n": 51,
+          "pass_rate": 0.0,
+          "fidelity": 0.21568627450980393,
+          "tell_removal": 0.6231884057971014,
+          "chrf_gain": -0.27650175953402334,
+          "clean_ok": 0.0
+        },
+        "forum": {
+          "n": 17,
+          "pass_rate": 0.0,
+          "fidelity": 0.058823529411764705,
+          "tell_removal": 0.7777777777777778,
+          "chrf_gain": -0.34710118785873795,
+          "clean_ok": 0.0
+        },
+        "ke": {
+          "n": 114,
+          "pass_rate": 0.008771929824561403,
+          "fidelity": 0.3333333333333333,
+          "tell_removal": 0.7786885245901639,
+          "chrf_gain": -0.3188456558658993,
+          "clean_ok": 0.0
+        },
+        "social-comment": {
+          "n": 38,
+          "pass_rate": 0.0,
+          "fidelity": 0.02631578947368421,
+          "tell_removal": 0.8125,
+          "chrf_gain": -0.3052165852184096,
+          "clean_ok": 0.0
+        },
+        "social-post": {
+          "n": 17,
+          "pass_rate": 0.0,
+          "fidelity": 0.0,
+          "tell_removal": 0.5714285714285714,
+          "chrf_gain": -0.2972426572757396,
+          "clean_ok": 0.0
+        }
+      },
+      "by_kind": {
+        "gold": {
+          "n": 44,
+          "pass_rate": 0.0,
+          "fidelity": 0.3409090909090909,
+          "tell_removal": 0.782608695652174,
+          "chrf_gain": -0.3240806289440353,
+          "clean_ok": null
+        },
+        "keep": {
+          "n": 60,
+          "pass_rate": 0.0,
+          "fidelity": 0.15,
+          "tell_removal": null,
+          "chrf_gain": -0.5430378303410025,
+          "clean_ok": 0.0
+        },
+        "reuse": {
+          "n": 128,
+          "pass_rate": 0.0078125,
+          "fidelity": 0.2109375,
+          "tell_removal": 0.7758620689655172,
+          "chrf_gain": -0.195497556754983,
+          "clean_ok": null
+        },
+        "soc": {
+          "n": 45,
+          "pass_rate": 0.0,
+          "fidelity": 0.022222222222222223,
+          "tell_removal": 0.7,
+          "chrf_gain": -0.2369465942385703,
+          "clean_ok": null
+        },
+        "t1": {
+          "n": 13,
+          "pass_rate": 0.0,
+          "fidelity": 0.3076923076923077,
+          "tell_removal": 0.3333333333333333,
+          "chrf_gain": -0.20694561998857497,
+          "clean_ok": null
+        },
+        "t2": {
+          "n": 10,
+          "pass_rate": 0.0,
+          "fidelity": 0.0,
+          "tell_removal": 1.0,
+          "chrf_gain": -0.4661107803782448,
+          "clean_ok": null
+        }
+      },
+      "seed": 0
+    },
+    {
+      "n": 300,
+      "pass_rate": 0.0033333333333333335,
+      "fidelity": 0.18333333333333332,
+      "tell_removal": 0.7775900900900901,
+      "chrf_gain": -0.2814962707470409,
+      "clean_ok": 0.0,
+      "items": 300,
+      "missing_outputs": 0,
+      "n_clean": 60,
+      "n_tell": 148,
+      "empty_rate": 0.0,
+      "length_ratio": {
+        "mean": 2.4547188863419964,
+        "std": 3.4814884340682317,
+        "min": 0.8968058968058968,
+        "max": 47.0
+      },
+      "by_register": {
+        "bao": {
+          "n": 63,
+          "pass_rate": 0.0,
+          "fidelity": 0.12698412698412698,
+          "tell_removal": 0.7523809523809524,
+          "chrf_gain": -0.28648132099891344,
+          "clean_ok": 0.0
+        },
+        "blog": {
+          "n": 49,
+          "pass_rate": 0.0,
+          "fidelity": 0.08163265306122448,
+          "tell_removal": 0.717948717948718,
+          "chrf_gain": -0.2812217386930255,
+          "clean_ok": 0.0
+        },
+        "forum": {
+          "n": 15,
+          "pass_rate": 0.06666666666666667,
+          "fidelity": 0.13333333333333333,
+          "tell_removal": 0.8333333333333334,
+          "chrf_gain": -0.31543692177673066,
+          "clean_ok": 0.0
+        },
+        "ke": {
+          "n": 111,
+          "pass_rate": 0.0,
+          "fidelity": 0.36036036036036034,
+          "tell_removal": 0.7979797979797979,
+          "chrf_gain": -0.2815967612479694,
+          "clean_ok": 0.0
+        },
+        "social-comment": {
+          "n": 41,
+          "pass_rate": 0.0,
+          "fidelity": 0.024390243902439025,
+          "tell_removal": 0.8333333333333334,
+          "chrf_gain": -0.27351782445945594,
+          "clean_ok": 0.0
+        },
+        "social-post": {
+          "n": 21,
+          "pass_rate": 0.0,
+          "fidelity": 0.0,
+          "tell_removal": 0.8214285714285714,
+          "chrf_gain": -0.2579841751052009,
+          "clean_ok": 0.0
+        }
+      },
+      "by_kind": {
+        "gold": {
+          "n": 39,
+          "pass_rate": 0.0,
+          "fidelity": 0.3076923076923077,
+          "tell_removal": 0.7407407407407407,
+          "chrf_gain": -0.28519084442484566,
+          "clean_ok": null
+        },
+        "keep": {
+          "n": 60,
+          "pass_rate": 0.0,
+          "fidelity": 0.1,
+          "tell_removal": null,
+          "chrf_gain": -0.5400929305669295,
+          "clean_ok": 0.0
+        },
+        "reuse": {
+          "n": 126,
+          "pass_rate": 0.007936507936507936,
+          "fidelity": 0.23015873015873015,
+          "tell_removal": 0.7537037037037037,
+          "chrf_gain": -0.18455939823829387,
+          "clean_ok": null
+        },
+        "soc": {
+          "n": 53,
+          "pass_rate": 0.0,
+          "fidelity": 0.018867924528301886,
+          "tell_removal": 0.828125,
+          "chrf_gain": -0.21467241010779836,
+          "clean_ok": null
+        },
+        "t1": {
+          "n": 13,
+          "pass_rate": 0.0,
+          "fidelity": 0.46153846153846156,
+          "tell_removal": 0.8333333333333334,
+          "chrf_gain": -0.17159445018520922,
+          "clean_ok": null
+        },
+        "t2": {
+          "n": 9,
+          "pass_rate": 0.0,
+          "fidelity": 0.1111111111111111,
+          "tell_removal": 1.0,
+          "chrf_gain": -0.4508902990423841,
+          "clean_ok": null
+        }
+      },
+      "seed": 1
+    },
+    {
+      "n": 300,
+      "pass_rate": 0.0033333333333333335,
+      "fidelity": 0.17666666666666667,
+      "tell_removal": 0.8388157894736842,
+      "chrf_gain": -0.29373624915118335,
+      "clean_ok": 0.0,
+      "items": 300,
+      "missing_outputs": 0,
+      "n_clean": 60,
+      "n_tell": 152,
+      "empty_rate": 0.0,
+      "length_ratio": {
+        "mean": 2.287632737214843,
+        "std": 3.033021305837519,
+        "min": 0.711963589076723,
+        "max": 39.3125
+      },
+      "by_register": {
+        "bao": {
+          "n": 76,
+          "pass_rate": 0.0,
+          "fidelity": 0.17105263157894737,
+          "tell_removal": 0.9031007751937985,
+          "chrf_gain": -0.29233886970928874,
+          "clean_ok": 0.0
+        },
+        "blog": {
+          "n": 54,
+          "pass_rate": 0.0,
+          "fidelity": 0.14814814814814814,
+          "tell_removal": 0.746376811594203,
+          "chrf_gain": -0.29545752134045505,
+          "clean_ok": 0.0
+        },
+        "forum": {
+          "n": 14,
+          "pass_rate": 0.0,
+          "fidelity": 0.14285714285714285,
+          "tell_removal": 0.7142857142857143,
+          "chrf_gain": -0.31785269024606333,
+          "clean_ok": 0.0
+        },
+        "ke": {
+          "n": 101,
+          "pass_rate": 0.009900990099009901,
+          "fidelity": 0.297029702970297,
+          "tell_removal": 0.8416666666666667,
+          "chrf_gain": -0.29564934447586044,
+          "clean_ok": 0.0
+        },
+        "social-comment": {
+          "n": 33,
+          "pass_rate": 0.0,
+          "fidelity": 0.0,
+          "tell_removal": 0.8333333333333334,
+          "chrf_gain": -0.2974813670174558,
+          "clean_ok": 0.0
+        },
+        "social-post": {
+          "n": 22,
+          "pass_rate": 0.0,
+          "fidelity": 0.0,
+          "tell_removal": 0.85,
+          "chrf_gain": -0.26459126945371186,
+          "clean_ok": 0.0
+        }
+      },
+      "by_kind": {
+        "gold": {
+          "n": 31,
+          "pass_rate": 0.03225806451612903,
+          "fidelity": 0.3870967741935484,
+          "tell_removal": 0.7619047619047619,
+          "chrf_gain": -0.3214901438449616,
+          "clean_ok": null
+        },
+        "keep": {
+          "n": 60,
+          "pass_rate": 0.0,
+          "fidelity": 0.11666666666666667,
+          "tell_removal": null,
+          "chrf_gain": -0.5479253366925876,
+          "clean_ok": 0.0
+        },
+        "reuse": {
+          "n": 129,
+          "pass_rate": 0.0,
+          "fidelity": 0.1937984496124031,
+          "tell_removal": 0.8315217391304348,
+          "chrf_gain": -0.18602304031327796,
+          "clean_ok": null
+        },
+        "soc": {
+          "n": 46,
+          "pass_rate": 0.0,
+          "fidelity": 0.0,
+          "tell_removal": 0.8421052631578947,
+          "chrf_gain": -0.21879855995309824,
+          "clean_ok": null
+        },
+        "t1": {
+          "n": 19,
+          "pass_rate": 0.0,
+          "fidelity": 0.2631578947368421,
+          "tell_removal": 0.8,
+          "chrf_gain": -0.21867618315325651,
+          "clean_ok": null
+        },
+        "t2": {
+          "n": 15,
+          "pass_rate": 0.0,
+          "fidelity": 0.26666666666666666,
+          "tell_removal": 1.0,
+          "chrf_gain": -0.4708404430959129,
+          "clean_ok": null
+        }
+      },
+      "seed": 2
+    }
+  ],
+  "components": {
+    "pass_rate": {
+      "mean": 0.0033333333333333335,
+      "std": 0.0
+    },
+    "fidelity": {
+      "mean": 0.1822222222222222,
+      "std": 0.004157397096415492
+    },
+    "tell_removal": {
+      "mean": 0.7972560661347847,
+      "std": 0.029401232334597124
+    },
+    "chrf_gain": {
+      "mean": -0.29161028703608044,
+      "std": 0.007541486367543992
+    },
+    "clean_ok": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "empty_rate": {
+      "mean": 0.0,
+      "std": 0.0
+    },
+    "length_ratio_mean": {
+      "mean": 2.4561089953972512,
+      "std": 0.13813129586598863
+    },
+    "n": {
+      "mean": 300.0,
+      "std": 0.0
+    }
+  },
+  "by_register": {
+    "bao": {
+      "n": 67.33333333333333,
+      "pass_rate": 0.0,
+      "fidelity": 0.1258006126427179,
+      "tell_removal": 0.85485754555522,
+      "chrf_gain": -0.28223864691581196,
+      "clean_ok": 0.0
+    },
+    "blog": {
+      "n": 51.333333333333336,
+      "pass_rate": 0.0,
+      "fidelity": 0.14848902523972551,
+      "tell_removal": 0.695837978446674,
+      "chrf_gain": -0.284393673189168,
+      "clean_ok": 0.0
+    },
+    "forum": {
+      "n": 15.333333333333334,
+      "pass_rate": 0.022222222222222223,
+      "fidelity": 0.11167133520074696,
+      "tell_removal": 0.7751322751322752,
+      "chrf_gain": -0.326796933293844,
+      "clean_ok": 0.0
+    },
+    "ke": {
+      "n": 108.66666666666667,
+      "pass_rate": 0.006224306641190436,
+      "fidelity": 0.3302411322213302,
+      "tell_removal": 0.8061116630788762,
+      "chrf_gain": -0.29869725386324303,
+      "clean_ok": 0.0
+    },
+    "social-comment": {
+      "n": 37.333333333333336,
+      "pass_rate": 0.0,
+      "fidelity": 0.01690201112537441,
+      "tell_removal": 0.826388888888889,
+      "chrf_gain": -0.29207192556510714,
+      "clean_ok": 0.0
+    },
+    "social-post": {
+      "n": 20.0,
+      "pass_rate": 0.0,
+      "fidelity": 0.0,
+      "tell_removal": 0.7476190476190476,
+      "chrf_gain": -0.2732727006115508,
+      "clean_ok": 0.0
+    }
+  },
+  "by_kind": {
+    "gold": {
+      "n": 38.0,
+      "pass_rate": 0.01075268817204301,
+      "fidelity": 0.34523272426498236,
+      "tell_removal": 0.7617513994325589,
+      "chrf_gain": -0.31025387240461416,
+      "clean_ok": null
+    },
+    "keep": {
+      "n": 60.0,
+      "pass_rate": 0.0,
+      "fidelity": 0.12222222222222223,
+      "tell_removal": null,
+      "chrf_gain": -0.5436853658668399,
+      "clean_ok": 0.0
+    },
+    "reuse": {
+      "n": 127.66666666666667,
+      "pass_rate": 0.005249669312169312,
+      "fidelity": 0.21163155992371108,
+      "tell_removal": 0.7870291705998852,
+      "chrf_gain": -0.1886933317688516,
+      "clean_ok": null
+    },
+    "soc": {
+      "n": 48.0,
+      "pass_rate": 0.0,
+      "fidelity": 0.013696715583508037,
+      "tell_removal": 0.7900767543859649,
+      "chrf_gain": -0.22347252143315566,
+      "clean_ok": null
+    },
+    "t1": {
+      "n": 15.0,
+      "pass_rate": 0.0,
+      "fidelity": 0.3441295546558705,
+      "tell_removal": 0.6555555555555556,
+      "chrf_gain": -0.1990720844423469,
+      "clean_ok": null
+    },
+    "t2": {
+      "n": 11.333333333333334,
+      "pass_rate": 0.0,
+      "fidelity": 0.1259259259259259,
+      "tell_removal": 1.0,
+      "chrf_gain": -0.4626138408388473,
+      "clean_ok": null
+    }
+  },
+  "model": "sail/Sailor2-8B-Chat",
+  "adapter": null
+}

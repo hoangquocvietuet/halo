@@ -1,0 +1,59 @@
+# SFT — Sailor2-8B-Chat QLoRA on the unwrap pairs (4-bit NF4 base + bf16 LoRA adapters).
+# Launch: PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python scripts/training/sft.py <this config>
+# Built from examples/sft/qwen3/qwen3-4b-ultrachat-qlora.yaml; a comment marks every choice not copied.
+
+# --- Model ---
+model_name_or_path: sail/Sailor2-8B-Chat  # the parent; tuned runs ship the LoRA adapter on top of it
+
+# --- 4-bit Quantization (BitsAndBytes) ---
+load_in_4bit: true
+use_bnb_nested_quant: true
+
+# --- Dataset ---
+dataset: hoangquocvietuet/viet-unwrap-vi  # card config maps train.jsonl to train and dev.jsonl to validation
+conversation_field: prompt  # our rows keep the conversation under `prompt`
+assistant_message_template: "<|im_start|>assistant\n"  # ChatML completion marker of the Sailor2 template
+train_on_completions_only: true  # mask the instruction; the loss covers the rewrite only
+
+# --- QLoRA (LoRA on quantized model) ---
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- gate_proj
+- up_proj
+- down_proj
+
+# --- Training ---
+per_device_train_batch_size: 1  # one row per device; packing fills the 2048-token block
+per_device_eval_batch_size: 1
+num_train_epochs: 3  # v3b: 3 passes beat 2 on the held-out pool (v3a, the 2-epoch run, matched v2)
+gradient_accumulation_steps: 16
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 32
+seed: 1  # TrainingArguments seed: shuffle and adapter init
+
+# --- Sequence Length & Packing ---
+max_length: 2048  # a whole social post fits; 2048 still packs dense and fits a 24 GB GPU
+packing: true
+
+# --- Output ---
+output_dir: checkpoints/sailor2-8b-unwrap  # adapter output folder
+eval_strategy: "no"  # no mid-run eval; eval/run_eval.sh scores the adapter and the base
+save_total_limit: 3
+save_only_model: true
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+report_to: none  # no experiment tracker in the competition rerun
+
+# --- Data ---
+dataloader_num_workers: 4

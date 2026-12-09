@@ -1,0 +1,100 @@
+# Vietnamese blocklist for social rows: strong slurs, sexual and violent terms, one per line.
+# Matched on whole tokens after NFC lowercasing; a multi-word line matches that token sequence only,
+# so "chó" alone is not listed while "đồ chó" is. Teen-code intensifiers (vl, vãi) stay out on
+# purpose: casual posts use them without abuse.
+đm
+đmm
+dmm
+đmé
+đéo
+đjt
+đjt mẹ
+địt
+địt mẹ
+địt cụ
+địt tổ
+đụ
+đụ mẹ
+đụ má
+đụ tổ
+cmm
+clm
+clmm
+vcl
+vkl
+mẹ mày
+mẹ kiếp
+tổ sư mày
+khốn nạn
+đồ khốn
+thằng khốn
+con khốn
+đồ chó
+chó chết
+con chó
+súc vật
+đồ súc vật
+súc sinh
+cặn bã
+đồ cặn bã
+rác rưởi
+đồ rác rưởi
+đồ bẩn thỉu
+đồ ngu
+thằng ngu
+con ngu
+ngu
+ngu xuẩn
+óc chó
+não chó
+óc bã đậu
+đồ điên
+thằng điên
+con điên
+đồ khùng
+mất dạy
+vô học
+đồ vô học
+láo toét
+hỗn láo
+thiểu năng
+đồ thiểu năng
+lồn
+cặc
+buồi
+bú cu
+bú buồi
+bú cặc
+chịch
+chịch nhau
+dâm dục
+thủ dâm
+khiêu dâm
+ấu dâm
+hiếp dâm
+cưỡng dâm
+thông đít
+đĩ
+điếm
+đĩ điếm
+đồ đĩ
+con phò
+gái gọi
+loạn luân
+pê đê
+bê đê
+bóng lộ
+mọi rợ
+tàu cẩu
+khựa
+việt gian
+giết mày
+tao giết
+đâm chết
+chém chết
+đánh chết
+bắn chết
+giết chết
+chết mẹ
+cút mẹ
+đánh hội đồng
