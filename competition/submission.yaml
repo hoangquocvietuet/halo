@@ -131,7 +131,7 @@ finetune:
     - "openrouter.ai: google/gemini-3.6-flash"                      # social-voice drafts (213 train rows)
   eval_command: "hf download hoangquocvietuet/viet-unwrap-vi eval-pool.jsonl --repo-type dataset --local-dir competition/viet_unwrap/.eval && POOL=.eval/eval-pool.jsonl ADAPTER=hoangquocvietuet/sailor2-8b-viet-unwrap bash competition/viet_unwrap/eval/run_eval.sh"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
   eval_data: "hoangquocvietuet/viet-unwrap-vi (eval-pool.jsonl, 797 rows, md5 873733081591475d77b8e63c41fc68da)"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
+  post: "https://x.com/oliverhoang_/status/2130531879271215176"              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
 # ------------------------------------------------------------------------------------------------------------
