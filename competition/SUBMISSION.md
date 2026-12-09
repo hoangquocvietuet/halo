@@ -61,4 +61,4 @@ wrong facts, code, tables or markup.
 
 ## Acknowledgment
 
-- Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD: filled by the team lead after reading the Competition Terms and the README of this branch -->
+- Rules read and accepted by: @hoangquocvietuet, 2026-12-09
